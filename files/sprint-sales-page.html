@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7-Day Missed Lead Recovery Sprint | Home Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1b2a;
+    --steel: #1b2d40;
+    --amber: #e8930a;
+    --amber-light: #f5a623;
+    --cream: #f5f0e8;
+    --offwhite: #faf8f4;
+    --text: #1a1a1a;
+    --muted: #5a6370;
+    --border: #ddd8ce;
+    --red: #c0392b;
+    --green: #1a6b3a;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--offwhite);
+    color: var(--text);
+    font-size: 17px;
+    line-height: 1.65;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Syne', sans-serif;
+    line-height: 1.15;
+  }
+
+  /* ── UTILITY ── */
+  .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  .container--wide { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  .tag {
+    display: inline-block;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 2px;
+    margin-bottom: 18px;
+  }
+  .tag--amber { background: var(--amber); color: #fff; }
+  .tag--navy  { background: var(--navy);  color: var(--cream); }
+
+  .btn {
+    display: inline-block;
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-decoration: none;
+    padding: 16px 32px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s, background .15s;
+  }
+  .btn--primary {
+    background: var(--amber);
+    color: #fff;
+    box-shadow: 4px 4px 0 rgba(0,0,0,.25);
+  }
+  .btn--primary:hover {
+    background: var(--amber-light);
+    transform: translateY(-2px);
+    box-shadow: 6px 6px 0 rgba(0,0,0,.2);
+  }
+  .btn--ghost {
+    background: transparent;
+    color: var(--navy);
+    border: 2px solid var(--navy);
+  }
+  .btn--ghost:hover { background: var(--navy); color: #fff; }
+  .btn--ghost-light {
+    background: transparent;
+    color: var(--cream);
+    border: 2px solid rgba(255,255,255,.4);
+  }
+  .btn--ghost-light:hover { background: rgba(255,255,255,.12); }
+
+  /* ── ANNOUNCEMENT BAR ── */
+  .announce-bar {
+    background: var(--navy);
+    color: var(--cream);
+    text-align: center;
+    padding: 10px 24px;
+    font-size: 13px;
+    letter-spacing: .02em;
+  }
+  .announce-bar strong { color: var(--amber); }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--offwhite);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -.01em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--amber); }
+  .nav-cta { padding: 10px 22px; font-size: 14px; }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--navy);
+    color: var(--cream);
+    padding: 80px 24px 90px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 40px,
+      rgba(255,255,255,.018) 40px,
+      rgba(255,255,255,.018) 41px
+    );
+    pointer-events: none;
+  }
+  .hero-inner { position: relative; z-index: 1; max-width: 780px; margin: 0 auto; }
+  .hero-eyebrow {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(2.1rem, 5vw, 3.4rem);
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 24px;
+    line-height: 1.1;
+  }
+  .hero h1 em { font-style: normal; color: var(--amber); }
+  .hero-sub {
+    font-size: 1.1rem;
+    color: rgba(245,240,232,.75);
+    max-width: 620px;
+    margin-bottom: 36px;
+    line-height: 1.6;
+  }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 44px; }
+  .hero-stats {
+    display: flex; flex-wrap: wrap; gap: 0;
+    border-top: 1px solid rgba(255,255,255,.12);
+    padding-top: 32px;
+  }
+  .hero-stat {
+    flex: 1; min-width: 150px;
+    padding-right: 32px;
+    margin-right: 32px;
+    border-right: 1px solid rgba(255,255,255,.12);
+  }
+  .hero-stat:last-child { border-right: none; }
+  .hero-stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--amber);
+  }
+  .hero-stat-label { font-size: 13px; color: rgba(245,240,232,.6); margin-top: 2px; }
+
+  /* ── DISCLOSURE BANNER ── */
+  .disclosure {
+    background: #e8f0fe;
+    border-left: 4px solid #4285f4;
+    padding: 16px 24px;
+  }
+  .disclosure .container { display: flex; gap: 14px; align-items: flex-start; }
+  .disclosure-icon { font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+  .disclosure p { font-size: 14px; color: #2c3e50; line-height: 1.55; }
+  .disclosure strong { color: #1a237e; }
+
+  /* ── SECTION BASE ── */
+  section { padding: 72px 0; }
+  section + section { border-top: 1px solid var(--border); }
+  .section-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 12px;
+  }
+  .section-title { font-size: clamp(1.6rem, 3.5vw, 2.2rem); font-weight: 800; color: var(--navy); margin-bottom: 20px; }
+  .section-intro { font-size: 1.05rem; color: var(--muted); max-width: 620px; margin-bottom: 40px; line-height: 1.65; }
+
+  /* ── PAIN ── */
+  .pain { background: var(--cream); }
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 40px;
+  }
+  .pain-item {
+    background: var(--offwhite);
+    padding: 28px;
+  }
+  .pain-item-icon { font-size: 22px; margin-bottom: 12px; }
+  .pain-item h4 { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+  .pain-item p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+  .pain-callout {
+    background: var(--navy);
+    color: var(--cream);
+    padding: 28px 32px;
+    border-radius: 2px;
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+  .pain-callout strong { color: var(--amber); }
+
+  /* ── WHAT'S INCLUDED ── */
+  .included-list { list-style: none; display: flex; flex-direction: column; gap: 20px; }
+  .included-item {
+    display: flex; gap: 20px; align-items: flex-start;
+    padding: 24px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--amber);
+  }
+  .included-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px; font-weight: 800;
+    color: var(--amber);
+    flex-shrink: 0; width: 28px; padding-top: 2px;
+  }
+  .included-body h4 { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .included-body p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+  /* ── WHO IT'S FOR ── */
+  .fit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media (max-width: 600px) { .fit-grid { grid-template-columns: 1fr; } }
+  .fit-box { padding: 28px 28px; border: 1px solid var(--border); }
+  .fit-box h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px; font-weight: 700;
+    margin-bottom: 16px; padding-bottom: 12px;
+    border-bottom: 2px solid var(--border);
+  }
+  .fit-box--yes h4 { color: var(--green); border-color: var(--green); }
+  .fit-box--no  h4 { color: var(--red);   border-color: var(--red); }
+  .fit-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .fit-list li { font-size: 14px; color: var(--text); display: flex; gap: 10px; }
+  .fit-list li::before { flex-shrink: 0; margin-top: 1px; }
+  .fit-box--yes .fit-list li::before { content: '✓'; color: var(--green); font-weight: 700; }
+  .fit-box--no  .fit-list li::before { content: '✗'; color: var(--red);   font-weight: 700; }
+
+  /* ── TRUST & SAFETY ── */
+  .trust { background: var(--navy); color: var(--cream); }
+  .trust .section-title { color: #fff; }
+  .trust .section-intro { color: rgba(245,240,232,.7); }
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+  .trust-card {
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.1);
+    padding: 24px;
+  }
+  .trust-card-icon { font-size: 24px; margin-bottom: 12px; }
+  .trust-card h4 { font-size: 14px; font-weight: 700; color: var(--amber); margin-bottom: 8px; }
+  .trust-card p { font-size: 13px; color: rgba(245,240,232,.65); line-height: 1.6; }
+  .trust-disclosure {
+    border: 1px solid rgba(232,147,10,.4);
+    padding: 20px 24px;
+    font-size: 14px;
+    color: rgba(245,240,232,.8);
+    line-height: 1.65;
+  }
+  .trust-disclosure strong { color: var(--amber); }
+
+  /* ── PROCESS ── */
+  .process-timeline { display: flex; flex-direction: column; gap: 0; }
+  .process-day {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 0;
+  }
+  .process-day-num-col {
+    display: flex; flex-direction: column; align-items: center;
+    padding-top: 4px;
+  }
+  .day-badge {
+    width: 48px; height: 48px;
+    background: var(--navy);
+    color: var(--amber);
+    font-family: 'Syne', sans-serif;
+    font-size: 12px; font-weight: 800;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    flex-shrink: 0;
+    line-height: 1.1;
+  }
+  .day-line {
+    width: 2px; flex: 1; background: var(--border);
+    margin: 6px 0;
+    min-height: 40px;
+  }
+  .process-day:last-child .day-line { display: none; }
+  .process-day-body { padding: 4px 0 40px 24px; }
+  .process-day-body h4 { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .process-day-body p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+  /* ── FAQ ── */
+  .faq { background: var(--cream); }
+  .faq-list { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--border); }
+  .faq-item { border-bottom: 1px solid var(--border); }
+  .faq-item:last-child { border-bottom: none; }
+  .faq-q {
+    width: 100%; text-align: left;
+    padding: 22px 24px;
+    background: none; border: none;
+    font-family: 'Syne', sans-serif;
+    font-size: 15px; font-weight: 700;
+    color: var(--navy);
+    cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  }
+  .faq-q:hover { background: var(--offwhite); }
+  .faq-q svg { flex-shrink: 0; transition: transform .2s; }
+  .faq-item.open .faq-q svg { transform: rotate(180deg); }
+  .faq-a {
+    display: none;
+    padding: 0 24px 22px;
+    font-size: 14px; color: var(--muted); line-height: 1.7;
+  }
+  .faq-item.open .faq-a { display: block; }
+
+  /* ── INTAKE FORM / CTA ── */
+  .intake { background: var(--navy); color: var(--cream); padding: 72px 0; }
+  .intake .section-title { color: #fff; }
+  .intake .section-intro { color: rgba(245,240,232,.7); max-width: 580px; }
+  .intake-form {
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.12);
+    padding: 36px;
+    max-width: 540px;
+    margin-top: 40px;
+  }
+  .form-row { margin-bottom: 20px; }
+  .form-row label { display: block; font-size: 13px; font-weight: 500; color: var(--cream); margin-bottom: 8px; letter-spacing: .02em; }
+  .form-row input,
+  .form-row select,
+  .form-row textarea {
+    width: 100%;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.2);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    padding: 12px 14px;
+    border-radius: 2px;
+    outline: none;
+    transition: border-color .15s;
+  }
+  .form-row input:focus,
+  .form-row select:focus,
+  .form-row textarea:focus { border-color: var(--amber); }
+  .form-row input::placeholder,
+  .form-row textarea::placeholder { color: rgba(245,240,232,.35); }
+  .form-row select option { background: var(--navy); }
+  .form-note { font-size: 12px; color: rgba(245,240,232,.5); margin-top: 14px; line-height: 1.55; }
+
+  .final-cta-row {
+    margin-top: 56px;
+    padding-top: 48px;
+    border-top: 1px solid rgba(255,255,255,.1);
+    display: flex; flex-wrap: wrap; gap: 20px; align-items: center;
+  }
+  .final-cta-copy h3 {
+    font-size: 1.4rem; font-weight: 800;
+    color: #fff; margin-bottom: 6px;
+  }
+  .final-cta-copy p { font-size: 14px; color: rgba(245,240,232,.6); }
+  .price-tag {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem; font-weight: 800; color: var(--amber);
+  }
+  .price-tag small { font-size: 15px; color: rgba(245,240,232,.5); font-weight: 400; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #07111c;
+    color: rgba(245,240,232,.4);
+    text-align: center;
+    padding: 28px 24px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  footer a { color: rgba(245,240,232,.5); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 680px) {
+    section { padding: 52px 0; }
+    .hero { padding: 56px 24px 64px; }
+    .hero-stat { min-width: 120px; }
+    .included-item { flex-direction: column; gap: 10px; }
+    .intake-form { padding: 24px; }
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .animate-in { animation: fadeUp .5s ease both; }
+  .delay-1 { animation-delay: .1s; }
+  .delay-2 { animation-delay: .2s; }
+  .delay-3 { animation-delay: .35s; }
+  .delay-4 { animation-delay: .5s; }
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT -->
+<div class="announce-bar">
+  <strong>Sprint slots are limited.</strong> Maximum 10 active clients at a time to maintain quality.
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Lead<span>Sprint</span></a>
+  <div style="display:flex;gap:12px;align-items:center;">
+    <a href="#fit-check" class="btn btn--ghost nav-cta">Check Fit</a>
+    <a href="#PAYMENT_LINK#" class="btn btn--primary nav-cta">Start My Sprint</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow animate-in">For Roofing · HVAC · Plumbing · Home Services</div>
+    <h1 class="animate-in delay-1">Stop Losing Jobs to<br><em>Leads You Already Paid For</em></h1>
+    <p class="hero-sub animate-in delay-2">The 7-Day Missed Lead Recovery Sprint re-engages every unanswered lead from the past 90 days — using AI-driven outreach with human oversight — so you find out which ones are still buyable before your competitor does.</p>
+    <div class="hero-ctas animate-in delay-3">
+      <a href="#PAYMENT_LINK#" class="btn btn--primary">Start My Sprint — $1,500</a>
+      <a href="#fit-check" class="btn btn--ghost-light">Check Fit First</a>
+    </div>
+    <div class="hero-stats animate-in delay-4">
+      <div class="hero-stat">
+        <div class="hero-stat-num">7</div>
+        <div class="hero-stat-label">Days, start to finish</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">90</div>
+        <div class="hero-stat-label">Days of leads re-worked</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">$1,500</div>
+        <div class="hero-stat-label">Flat fee, no surprises</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">AI+</div>
+        <div class="hero-stat-label">Human-governed outreach</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DISCLOSURE -->
+<div class="disclosure">
+  <div class="container">
+    <div class="disclosure-icon">ℹ️</div>
+    <p><strong>Transparency notice:</strong> This service uses AI-assisted outreach (automated SMS, email, and voicemail sequences) governed by human review protocols. You will see and approve message templates before anything goes out. A human operator monitors all replies and escalates warm responses to you immediately. We do not imply or claim this service is human-operated end-to-end.</p>
+  </div>
+</div>
+
+<!-- PAIN -->
+<section class="pain">
+  <div class="container">
+    <div class="section-label">The Problem</div>
+    <h2 class="section-title">You're Already Sitting on Revenue You Didn't Close</h2>
+    <p class="section-intro">Home service businesses spend real money generating leads. Most of those leads don't get a second or third follow-up — not because the prospect wasn't interested, but because the follow-up never happened.</p>
+
+    <div class="pain-grid">
+      <div class="pain-item">
+        <div class="pain-item-icon">📞</div>
+        <h4>Leads that didn't pick up</h4>
+        <p>One call, no answer, moved on. Many of those prospects were still in the market — just busy when you called.</p>
+      </div>
+      <div class="pain-item">
+        <div class="pain-item-icon">💬</div>
+        <h4>Quotes that went cold</h4>
+        <p>You sent the estimate. They went quiet. That doesn't always mean no — it often means they got distracted or got a competing quote.</p>
+      </div>
+      <div class="pain-item">
+        <div class="pain-item-icon">📋</div>
+        <h4>Old form fills never followed up</h4>
+        <p>Website and LSA leads from 30–90 days ago frequently convert when re-engaged with the right message at the right time.</p>
+      </div>
+      <div class="pain-item">
+        <div class="pain-item-icon">⏱</div>
+        <h4>Your team doesn't have time</h4>
+        <p>Following up on cold leads is low-priority when the phone is ringing. It falls off the list and the opportunity disappears.</p>
+      </div>
+    </div>
+
+    <div class="pain-callout">
+      Studies on home-service lead data consistently show that <strong>30–50% of "dead" leads</strong> still have active intent within 90 days. A structured follow-up sequence is often the only difference between a lost job and a booked one.
+    </div>
+  </div>
+</section>
+
+<!-- WHAT'S INCLUDED -->
+<section>
+  <div class="container">
+    <div class="section-label">What You Get</div>
+    <h2 class="section-title">Everything in the Sprint</h2>
+    <p class="section-intro">This is a done-for-you engagement over 7 days. You provide the lead list; we handle the outreach, monitoring, and handoffs.</p>
+
+    <ul class="included-list">
+      <li class="included-item">
+        <div class="included-num">01</div>
+        <div class="included-body">
+          <h4>Lead Audit & Segmentation</h4>
+          <p>We import and segment your last 90 days of leads (from your CRM, spreadsheet, or LSA export) into tiers: no contact, no answer, quote sent–no reply, and ghosted after interest. Different tiers get different message approaches.</p>
+        </div>
+      </li>
+      <li class="included-item">
+        <div class="included-num">02</div>
+        <div class="included-body">
+          <h4>Message Template Review (You Approve Before Anything Sends)</h4>
+          <p>We draft SMS, email, and optional voicemail-drop scripts for each segment. You review and approve all templates. Nothing goes out without your sign-off.</p>
+        </div>
+      </li>
+      <li class="included-item">
+        <div class="included-num">03</div>
+        <div class="included-body">
+          <h4>AI-Driven Multi-Touch Outreach Sequence</h4>
+          <p>Automated sequences go out across 5 days — timed to maximize open and response rates based on the type of lead. Messages are personalized by job type, not generic blasts.</p>
+        </div>
+      </li>
+      <li class="included-item">
+        <div class="included-num">04</div>
+        <div class="included-body">
+          <h4>Human-Monitored Reply Handling</h4>
+          <p>A human operator monitors inbound replies throughout the sprint. Warm leads (those expressing interest or asking questions) are flagged and handed off to you in real time via text or email.</p>
+        </div>
+      </li>
+      <li class="included-item">
+        <div class="included-num">05</div>
+        <div class="included-body">
+          <h4>Opt-Out & Compliance Management</h4>
+          <p>All sequences respect TCPA opt-out requests automatically. We maintain a suppression list and ensure no contact goes out to anyone who has already opted out.</p>
+        </div>
+      </li>
+      <li class="included-item">
+        <div class="included-num">06</div>
+        <div class="included-body">
+          <h4>End-of-Sprint Report</h4>
+          <p>Day 7 summary covering: total leads worked, contacts made, warm replies generated, opt-outs, and a list of every lead that responded positively for your team to follow up.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- WHO IT'S FOR / NOT FOR -->
+<section id="fit-check">
+  <div class="container">
+    <div class="section-label">Fit Check</div>
+    <h2 class="section-title">Who This Is (and Isn't) For</h2>
+    <p class="section-intro">This sprint is built for a specific type of business. Read both columns honestly.</p>
+
+    <div class="fit-grid">
+      <div class="fit-box fit-box--yes">
+        <h4>✓ Good Fit</h4>
+        <ul class="fit-list">
+          <li>Roofing, HVAC, plumbing, or related home services</li>
+          <li>5–30 employees, owner-operated or GM-run</li>
+          <li>Have 50+ leads from the last 90 days that weren't closed</li>
+          <li>Use a CRM, spreadsheet, or can export LSA/Google leads</li>
+          <li>Have someone available to receive and respond to warm handoffs within a few hours</li>
+          <li>Understand this is AI-assisted outreach, not a replacement for sales</li>
+        </ul>
+      </div>
+      <div class="fit-box fit-box--no">
+        <h4>✗ Not a Good Fit</h4>
+        <ul class="fit-list">
+          <li>Less than 50 dormant leads to work — too thin to make the sprint cost-effective</li>
+          <li>No one available to follow up on warm replies during the sprint week</li>
+          <li>Expecting a guaranteed number of bookings — we cannot promise specific revenue outcomes</li>
+          <li>Leads older than 120 days (contact rates drop significantly)</li>
+          <li>Businesses in highly regulated communication environments where they cannot obtain consent</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST & SAFETY -->
+<section class="trust">
+  <div class="container">
+    <div class="section-label" style="color:var(--amber)">Trust & Safety Protocol</div>
+    <h2 class="section-title">How We Protect Your Reputation</h2>
+    <p class="section-intro">Outreach done carelessly damages trust with prospects. Every safeguard here exists because we've seen what happens when AI outreach isn't governed properly.</p>
+
+    <div class="trust-grid">
+      <div class="trust-card">
+        <div class="trust-card-icon">👁</div>
+        <h4>You Review First</h4>
+        <p>All message templates require your explicit written approval before the first message is sent. We don't improvise on your behalf.</p>
+      </div>
+      <div class="trust-card">
+        <div class="trust-card-icon">🛑</div>
+        <h4>Instant Opt-Out Compliance</h4>
+        <p>Any STOP, UNSUBSCRIBE, or opt-out signal is processed within minutes. That contact is suppressed from all future outreach immediately.</p>
+      </div>
+      <div class="trust-card">
+        <div class="trust-card-icon">👤</div>
+        <h4>Human on Every Reply</h4>
+        <p>No automated AI responses to inbound messages. Every reply is reviewed by a human before any action is taken.</p>
+      </div>
+      <div class="trust-card">
+        <div class="trust-card-icon">📋</div>
+        <h4>No Cold Purchased Lists</h4>
+        <p>We only work your own lead data — people who have already expressed interest in your business. No cold list purchasing.</p>
+      </div>
+      <div class="trust-card">
+        <div class="trust-card-icon">🔒</div>
+        <h4>Data Stays Yours</h4>
+        <p>Your lead data is used solely for this sprint. It is not stored, resold, or shared with third parties. You can request deletion at any time.</p>
+      </div>
+      <div class="trust-card">
+        <div class="trust-card-icon">📊</div>
+        <h4>Full Audit Log</h4>
+        <p>You receive a complete log of every message sent, every reply received, and every action taken — no black boxes.</p>
+      </div>
+    </div>
+
+    <div class="trust-disclosure">
+      <strong>Plain-language disclosure:</strong> This service is AI-operated with human-governed oversight. Automated technology sends and receives messages on your behalf. Humans review all inbound responses and all templates before launch. We are not attorneys and this does not constitute legal compliance advice — you should ensure your use of SMS/email outreach complies with applicable laws in your state, including TCPA.
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section>
+  <div class="container">
+    <div class="section-label">How It Works</div>
+    <h2 class="section-title">The 7-Day Sprint Timeline</h2>
+    <p class="section-intro">Here's exactly what happens after you pay and send over your lead data.</p>
+
+    <div class="process-timeline">
+      <div class="process-day">
+        <div class="process-day-num-col">
+          <div class="day-badge"><span style="font-size:9px">DAY</span>1</div>
+          <div class="day-line"></div>
+        </div>
+        <div class="process-day-body">
+          <h4>Intake & Audit</h4>
+          <p>You submit your lead list (CRM export, spreadsheet, or LSA download). We segment leads by recency, lead type, and last contact attempt. You receive a segment summary for review.</p>
+        </div>
+      </div>
+      <div class="process-day">
+        <div class="process-day-num-col">
+          <div class="day-badge"><span style="font-size:9px">DAY</span>2</div>
+          <div class="day-line"></div>
+        </div>
+        <div class="process-day-body">
+          <h4>Template Drafting & Your Approval</h4>
+          <p>We write message templates for each segment (SMS, email, and optional voicemail). You review via email or a shared doc. We make any edits you request. Nothing sends until you confirm approval.</p>
+        </div>
+      </div>
+      <div class="process-day">
+        <div class="process-day-num-col">
+          <div class="day-badge"><span style="font-size:9px">DAY</span>3</div>
+          <div class="day-line"></div>
+        </div>
+        <div class="process-day-body">
+          <h4>Sequence Launch — First Touch</h4>
+          <p>First outreach messages go out to all approved segments. Timing is staggered based on lead type. Opt-out monitoring begins immediately.</p>
+        </div>
+      </div>
+      <div class="process-day">
+        <div class="process-day-num-col">
+          <div class="day-badge"><span style="font-size:9px">DAY</span>4-5</div>
+          <div class="day-line"></div>
+        </div>
+        <div class="process-day-body">
+          <h4>Follow-Up Touches & Live Monitoring</h4>
+          <p>Second and third sequence touches go to non-responders on a staggered schedule. Human operators monitor all replies. Warm leads are escalated to you in real time with a summary of their message and context.</p>
+        </div>
+      </div>
+      <div class="process-day">
+        <div class="process-day-num-col">
+          <div class="day-badge"><span style="font-size:9px">DAY</span>6</div>
+          <div class="day-line"></div>
+        </div>
+        <div class="process-day-body">
+          <h4>Final Touch & Monitoring</h4>
+          <p>Last sequence message goes to leads who haven't responded. Continued monitoring. Your team works any warm handoffs from days 3–5.</p>
+        </div>
+      </div>
+      <div class="process-day">
+        <div class="process-day-num-col">
+          <div class="day-badge"><span style="font-size:9px">DAY</span>7</div>
+          <div class="day-line"></div>
+        </div>
+        <div class="process-day-body">
+          <h4>Sprint Report & Wrap</h4>
+          <p>You receive a full sprint report: total leads worked, messages sent, replies received, warm leads escalated, opt-outs processed. Sequence ends. Your team owns the follow-up from here.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="container">
+    <div class="section-label">FAQ</div>
+    <h2 class="section-title">Common Questions</h2>
+
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Will the messages sound robotic or like spam?
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div class="faq-a">
+          The templates are written to sound like a real person from your business following up on a previous inquiry — because that's exactly what it is. You review and approve every template before it goes out, and you can edit the tone, wording, and details to match how your team actually speaks. Messages reference the specific service or job type the prospect originally inquired about.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          What happens if a lead replies and wants to book?
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div class="faq-a">
+          Any reply that shows interest — a question, a request to call, or a ready-to-book signal — is immediately escalated to you by text and/or email. The message includes the prospect's name, original lead source, what they replied, and their phone number. Your team takes it from there. We do not attempt to close the sale on your behalf.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          How many leads do I need for this to make sense financially?
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div class="faq-a">
+          We recommend a minimum of 50 dormant leads from the past 90 days. At an average home service job value of $1,500–$8,000, recovering even one or two jobs from the sprint more than covers the cost. That said, we cannot guarantee any specific number of bookings or revenue — results depend heavily on your lead quality, your team's speed in following up on warm handoffs, and your service area's market conditions.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Is this legal? What about TCPA and spam laws?
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div class="faq-a">
+          We only contact leads in your existing database — people who already provided their contact information and consented to being contacted about your services. All sequences include required opt-out language and process opt-outs immediately. We are not attorneys and this is not legal advice. You are responsible for ensuring your outreach practices comply with applicable state and federal law, including TCPA. We recommend consulting legal counsel if you have specific compliance questions.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          What if I'm not happy with the results?
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div class="faq-a">
+          We don't offer a revenue-based guarantee because we can't control whether your team closes the warm leads we hand off, or whether the market has changed since the original inquiry. What we do commit to: the outreach will go out on schedule, every template will be approved by you in advance, every warm reply will be escalated to you in real time, and you'll receive a full audit trail. If there's a meaningful execution failure on our end, we'll discuss remedies on a case-by-case basis.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Can I use my own phone number or business name in the messages?
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div class="faq-a">
+          Yes. Messages go out under your business name and we configure a reply-to number that routes back to our monitoring system (and then to you on warm replies). We discuss the specific setup during Day 1 intake. If you have a registered business SMS number you want to use, we can work with that in most cases.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          How do I get my lead data to you?
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div class="faq-a">
+          A simple CSV or spreadsheet export works fine — name, phone number, email (if available), lead source, date, and job type. We'll send you a template after purchase. Most CRMs (ServiceTitan, Jobber, HouseCall Pro) can export this in under 5 minutes. If you run on spreadsheets, we'll help you format it correctly.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- INTAKE / FINAL CTA -->
+<section class="intake" id="intake">
+  <div class="container">
+    <div class="section-label" style="color:var(--amber)">Get Started</div>
+    <h2 class="section-title">Check Your Fit — Then Start</h2>
+    <p class="section-intro">Fill this out and we'll confirm the sprint is a good match for your situation before you pay. You'll hear back within one business day.</p>
+
+    <div class="intake-form">
+      <div class="form-row">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" placeholder="Jane Smith">
+      </div>
+      <div class="form-row">
+        <label for="biz">Business Name</label>
+        <input type="text" id="biz" placeholder="Smith Roofing LLC">
+      </div>
+      <div class="form-row">
+        <label for="trade">Trade / Service Type</label>
+        <select id="trade">
+          <option value="" disabled selected>Select one</option>
+          <option>Roofing</option>
+          <option>HVAC</option>
+          <option>Plumbing</option>
+          <option>Electrical</option>
+          <option>General Contractor</option>
+          <option>Other Home Services</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="leads">Approx. dormant leads (last 90 days)</label>
+        <select id="leads">
+          <option value="" disabled selected>Select range</option>
+          <option>50–100</option>
+          <option>100–250</option>
+          <option>250–500</option>
+          <option>500+</option>
+          <option>Not sure</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="jane@smithroofing.com">
+      </div>
+      <div class="form-row">
+        <label for="note">Anything specific you want to know? (optional)</label>
+        <textarea id="note" rows="3" placeholder="e.g. We use Jobber, leads mostly come from Google LSA…"></textarea>
+      </div>
+      <button type="button" class="btn btn--primary" style="width:100%;justify-content:center;text-align:center;">Submit Fit Check</button>
+      <p class="form-note">This form is for fit assessment only — not a purchase. After submitting, you'll receive a reply within 1 business day. Payment is handled separately via Stripe.</p>
+    </div>
+
+    <div class="final-cta-row">
+      <div class="final-cta-copy">
+        <h3>Ready to start now?</h3>
+        <p>Pay securely via Stripe. Sprint begins within 24 hours of lead data receipt.</p>
+      </div>
+      <div>
+        <div class="price-tag">$1,500 <small>/ flat fee</small></div>
+        <a href="#PAYMENT_LINK#" class="btn btn--primary" style="margin-top:14px;display:inline-block;">Start My Sprint →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <p>© 2025 LeadSprint. All rights reserved.</p>
+    <p style="margin-top:6px;">This service uses AI-assisted outreach technology operated with human governance. No guaranteed revenue or booking outcomes are expressed or implied. Results vary based on lead quality, responsiveness, and market conditions. SMS outreach subject to applicable regulations including TCPA. You are responsible for compliance with applicable laws in your jurisdiction.</p>
+    <p style="margin-top:8px;"><a href="#">Privacy Policy</a> · <a href="#">Terms of Service</a> · <a href="mailto:hello@leadsprint.io">hello@leadsprint.io</a></p>
+  </div>
+</footer>
+
+<script>
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+// Animate sections on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('section > .container > *:not(style)').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(16px)';
+  el.style.transition = 'opacity .4s ease, transform .4s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "lead-recovery",
+  "version": "1.0.0",
+  "description": "Minimal Node.js automation service for lead-recovery offer workflow",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "init-db": "node -e \"require('./db').init()\""
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.6.0",
+    "dotenv": "^16.4.5"
+  }
+}

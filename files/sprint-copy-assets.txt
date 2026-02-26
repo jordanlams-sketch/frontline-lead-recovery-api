@@ -1,0 +1,164 @@
+===========================================================
+ASSET 1: PLAIN-TEXT EMAIL VERSION
+===========================================================
+
+SUBJECT: The leads you already paid for — still worth chasing?
+
+Hey [First Name],
+
+Quick question: how many leads from the last 90 days are still sitting untouched in your CRM?
+
+Most roofing, HVAC, and plumbing companies I talk to have 50 to 300 of them. Leads that got one call, no answer, and fell off the radar. Or quotes that were sent and never followed up. Or form fills that came in on a Friday and got buried by Monday.
+
+Those leads are not necessarily dead. A lot of them just needed more follow-up than your team had time to do.
+
+That's what the 7-Day Missed Lead Recovery Sprint is for.
+
+Here's what happens:
+
+- You send us your lead list (CRM export, spreadsheet, whatever you have).
+- We segment it and write outreach sequences for each group.
+- You review and approve every message template before anything goes out.
+- Over 5 days, AI-assisted outreach re-engages your dormant leads via SMS and email.
+- Every reply is reviewed by a human. Warm responses (people who are still interested) get escalated to you immediately, with context.
+- Day 7 you get a full report: who responded, who opted out, who's ready to talk.
+
+The fee is $1,500 flat. No monthly contracts, no percentage of revenue.
+
+A few honest notes:
+- This is AI-operated outreach with human oversight. We don't claim it's run by humans end-to-end.
+- We can't guarantee how many jobs you'll close — that depends on your team's follow-up and the market.
+- You need at least 50 dormant leads for the economics to make sense.
+- TCPA compliance is your responsibility — we process opt-outs immediately and only contact leads in your existing database.
+
+If you have a slow week coming up and a backlog of unconverted leads, this is a straightforward way to find out which ones are still buyable.
+
+Check if it's a good fit here: [LINK TO FIT CHECK FORM]
+Or jump straight to payment if you're ready: [PAYMENT LINK]
+
+—
+
+[Your Name]
+[Company]
+[Contact]
+
+P.S. We limit active clients to 10 at a time to keep quality high. If slots are full when you check, you can get on the waiting list.
+
+
+===========================================================
+ASSET 2: SHORT VERSION FOR NOTION / CARRD
+===========================================================
+
+---
+
+# 7-Day Missed Lead Recovery Sprint
+
+**For roofing, HVAC, plumbing, and home service businesses (5–30 employees)**
+
+---
+
+## The Problem
+
+You're paying for leads you never fully followed up on.
+
+Most home service businesses have 50–300 dormant leads from the last 90 days — unanswered calls, sent quotes with no reply, form fills that got buried. Many of those prospects are still in the market.
+
+---
+
+## What This Is
+
+A done-for-you, 7-day sprint that re-engages your dormant leads using AI-assisted outreach with human oversight.
+
+**What's included:**
+- Lead audit and segmentation (your last 90 days of leads)
+- Message template drafting — you review and approve everything before it sends
+- Multi-touch SMS and email sequences (AI-operated)
+- Human monitoring of all replies — warm leads escalated to you in real time
+- Opt-out compliance management
+- End-of-sprint report with full audit log
+
+**Price: $1,500 flat.** No contracts, no revenue share.
+
+---
+
+## Transparency
+
+This service uses AI-assisted outreach technology. Humans review all message templates before launch and monitor all inbound replies. We do not claim this service is human-operated end-to-end. No guaranteed revenue or booking outcomes are expressed or implied.
+
+---
+
+## Who It's For
+
+✓ Home services (roofing, HVAC, plumbing, electrical, general contracting)
+✓ 5–30 employees
+✓ 50+ dormant leads from the last 90 days
+✓ Someone available to respond to warm handoffs during the sprint week
+
+---
+
+## Who It's Not For
+
+✗ Fewer than 50 dormant leads (too thin to be cost-effective)
+✗ No capacity to follow up on warm replies
+✗ Expecting guaranteed booking numbers
+✗ Leads older than 120 days
+
+---
+
+## The 7-Day Timeline
+
+**Day 1** — Lead intake and segmentation
+**Day 2** — Template drafting and your approval
+**Day 3** — Sprint launches, first messages go out
+**Days 4–5** — Follow-up touches, live reply monitoring, warm lead handoffs
+**Day 6** — Final sequence touch, continued monitoring
+**Day 7** — Sprint report delivered
+
+---
+
+## Start
+
+**[Start My Sprint — $1,500](#PAYMENT_LINK#)**
+
+Not sure yet? **[Submit a Fit Check](#fit-check)** — we'll confirm it makes sense for your business before you pay.
+
+---
+
+*Questions: hello@leadsprint.io*
+
+
+===========================================================
+ASSET 3: 5-QUESTION FAQ — TRUST & RISK CONTROLS
+===========================================================
+
+Q1: Is this AI or human? I don't want a robot spamming my leads.
+
+A: Both — in a specific way. The outreach sequences are delivered by AI-assisted automation. But humans govern the process at every critical step: a human reviews and must approve all message templates before anything sends, a human monitors all inbound replies during the sprint, and warm leads are escalated to you by a person, not a bot. The AI handles scale and timing; humans handle judgment calls and anything that touches a real conversation. We disclose this clearly and do not claim the service is human-operated end-to-end.
+
+---
+
+Q2: What if a lead gets upset about receiving a message?
+
+A: Any opt-out or STOP reply is processed within minutes and that contact is immediately suppressed from all further outreach. If a lead replies with frustration, a human reviews it before any response is sent (or decides not to respond at all). We do not send automated replies to angry or negative messages. The outreach is framed as a follow-up from your business to a prior inquiry — not a cold sales blast — which significantly reduces friction. You will see and approve the exact tone and language before launch.
+
+---
+
+Q3: How do you protect my lead data?
+
+A: Your lead data is used solely for this sprint. It is not stored beyond the engagement period, not shared with third parties, and not used for any other purpose. You can request deletion of your data at any time in writing. We work from your export — we do not connect to or retain access to your CRM after the sprint ends.
+
+---
+
+Q4: Can this get me in legal trouble?
+
+A: We only contact leads in your existing database — people who have already provided their contact information and expressed interest in your services. All sequences include opt-out language and process opt-outs immediately. That said, we are not attorneys, and this is not legal advice. SMS and email outreach is subject to federal and state regulations including the Telephone Consumer Protection Act (TCPA). You are responsible for ensuring your outreach practices comply with applicable law. If you have specific compliance questions, consult a communications or marketing attorney before proceeding.
+
+---
+
+Q5: What if the results are poor — do I get a refund?
+
+A: We do not offer outcome-based refunds because we cannot control the factors that determine whether leads convert: your team's response speed, market conditions, your pricing, the age of the leads, and other variables all play a role. What we do guarantee: (1) all approved templates will be sent on schedule, (2) all inbound replies will be human-reviewed, (3) all warm leads will be escalated to you in real time, and (4) you will receive a complete audit log of every message sent and every response received. If there is a clear, documented failure in our execution of those four commitments, we will discuss remedies on a case-by-case basis. We encourage you to submit a Fit Check before purchasing to make sure the sprint is appropriate for your situation.
+
+===========================================================
+END OF ASSETS
+===========================================================
